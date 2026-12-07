@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 *.log
 .DS_Store
 # The live data file is created next to DSH_HOME at runtime, never in the repo.
