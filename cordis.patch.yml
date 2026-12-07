@@ -1,0 +1,11 @@
+# dsh-plugin-designpanel bundle patch: adds the designpanel host plugin
+# (data store service + agent tools + guide skill) and its web companion
+# (panel page + JSON API routes on the host webServer). The package's
+# client half is discovered from the same loader entry via the
+# `dsh.client` declaration in package.json, so it needs no row of its own.
+- insert:
+    - id: designpanel
+      name: 'dsh-plugin-designpanel'
+
+    - id: designpanel-web
+      name: 'dsh-plugin-designpanel/web'

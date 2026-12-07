@@ -1,0 +1,753 @@
+{
+ "version": 1,
+ "snapshot_at": "2026-12-07T00:00:00.000Z",
+ "project": {
+  "id": "demo-app",
+  "name": "示例应用 · Demo",
+  "frames": [
+   {
+    "id": "f-splash",
+    "code": "s1-01",
+    "title": "启动页",
+    "layer": 1,
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-splash-e1",
+      "label": "应用标志",
+      "kind": "image",
+      "x": 105,
+      "y": 170,
+      "w": 150,
+      "h": 150
+     },
+     {
+      "id": "f-splash-e2",
+      "label": "应用名称",
+      "kind": "text",
+      "x": 60,
+      "y": 350,
+      "w": 240,
+      "h": 40
+     },
+     {
+      "id": "f-splash-e3",
+      "label": "宣传语",
+      "kind": "text",
+      "x": 60,
+      "y": 400,
+      "w": 240,
+      "h": 24
+     },
+     {
+      "id": "f-splash-e4",
+      "label": "立即体验",
+      "kind": "button",
+      "x": 60,
+      "y": 540,
+      "w": 240,
+      "h": 48,
+      "link": "f-home"
+     },
+     {
+      "id": "f-splash-e5",
+      "label": "登录 / 注册",
+      "kind": "button",
+      "x": 60,
+      "y": 604,
+      "w": 240,
+      "h": 48,
+      "link": "f-login"
+     }
+    ]
+   },
+   {
+    "id": "f-login",
+    "code": "s1-02",
+    "title": "登录页",
+    "layer": 1,
+    "x": 440,
+    "y": 0,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-login-e6",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-login-e7",
+      "label": "手机号输入框",
+      "kind": "input",
+      "x": 24,
+      "y": 120,
+      "w": 312,
+      "h": 48
+     },
+     {
+      "id": "f-login-e8",
+      "label": "验证码输入框",
+      "kind": "input",
+      "x": 24,
+      "y": 184,
+      "w": 312,
+      "h": 48
+     },
+     {
+      "id": "f-login-e9",
+      "label": "登录按钮",
+      "kind": "button",
+      "x": 24,
+      "y": 264,
+      "w": 312,
+      "h": 48,
+      "link": "f-home"
+     },
+     {
+      "id": "f-login-e10",
+      "label": "其他登录方式",
+      "kind": "text",
+      "x": 24,
+      "y": 340,
+      "w": 312,
+      "h": 24
+     }
+    ]
+   },
+   {
+    "id": "f-home",
+    "code": "s1-03",
+    "title": "首页",
+    "layer": 1,
+    "x": 880,
+    "y": 0,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-home-e11",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-home-e12",
+      "label": "头像入口",
+      "kind": "image",
+      "x": 304,
+      "y": 8,
+      "w": 40,
+      "h": 40,
+      "link": "f-profile"
+     },
+     {
+      "id": "f-home-e13",
+      "label": "搜索栏",
+      "kind": "input",
+      "x": 16,
+      "y": 68,
+      "w": 328,
+      "h": 40,
+      "link": "f-search"
+     },
+     {
+      "id": "f-home-e14",
+      "label": "横幅图",
+      "kind": "image",
+      "x": 16,
+      "y": 120,
+      "w": 328,
+      "h": 140
+     },
+     {
+      "id": "f-home-e15",
+      "label": "推荐卡片",
+      "kind": "card",
+      "x": 16,
+      "y": 276,
+      "w": 328,
+      "h": 120,
+      "link": "f-detail"
+     },
+     {
+      "id": "f-home-e16",
+      "label": "查看全部",
+      "kind": "button",
+      "x": 16,
+      "y": 412,
+      "w": 328,
+      "h": 40,
+      "link": "f-list"
+     },
+     {
+      "id": "f-home-e17",
+      "label": "底部导航",
+      "kind": "tabbar",
+      "x": 0,
+      "y": 656,
+      "w": 360,
+      "h": 64,
+      "link": "f-messages"
+     }
+    ]
+   },
+   {
+    "id": "f-messages",
+    "code": "s1-04",
+    "title": "消息",
+    "layer": 1,
+    "x": 1320,
+    "y": 0,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-messages-e18",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-messages-e19",
+      "label": "通知卡片",
+      "kind": "card",
+      "x": 16,
+      "y": 72,
+      "w": 328,
+      "h": 96,
+      "link": "f-detail"
+     },
+     {
+      "id": "f-messages-e20",
+      "label": "会话项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 184,
+      "w": 360,
+      "h": 72
+     },
+     {
+      "id": "f-messages-e21",
+      "label": "会话项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 256,
+      "w": 360,
+      "h": 72
+     },
+     {
+      "id": "f-messages-e22",
+      "label": "底部导航",
+      "kind": "tabbar",
+      "x": 0,
+      "y": 656,
+      "w": 360,
+      "h": 64,
+      "link": "f-home"
+     }
+    ]
+   },
+   {
+    "id": "f-profile",
+    "code": "s1-05",
+    "title": "个人中心",
+    "layer": 1,
+    "x": 1760,
+    "y": 0,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-profile-e23",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-profile-e24",
+      "label": "头像区",
+      "kind": "image",
+      "x": 24,
+      "y": 80,
+      "w": 64,
+      "h": 64,
+      "link": "f-edit-profile"
+     },
+     {
+      "id": "f-profile-e25",
+      "label": "昵称文本",
+      "kind": "text",
+      "x": 104,
+      "y": 100,
+      "w": 200,
+      "h": 28
+     },
+     {
+      "id": "f-profile-e26",
+      "label": "设置入口",
+      "kind": "list-item",
+      "x": 0,
+      "y": 180,
+      "w": 360,
+      "h": 52,
+      "link": "f-settings"
+     },
+     {
+      "id": "f-profile-e27",
+      "label": "我的收藏",
+      "kind": "list-item",
+      "x": 0,
+      "y": 232,
+      "w": 360,
+      "h": 52
+     },
+     {
+      "id": "f-profile-e28",
+      "label": "底部导航",
+      "kind": "tabbar",
+      "x": 0,
+      "y": 656,
+      "w": 360,
+      "h": 64,
+      "link": "f-home"
+     }
+    ]
+   },
+   {
+    "id": "f-list",
+    "code": "s2-01",
+    "title": "列表页",
+    "layer": 2,
+    "x": 0,
+    "y": 840,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-list-e29",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-list-e30",
+      "label": "筛选按钮",
+      "kind": "button",
+      "x": 256,
+      "y": 68,
+      "w": 88,
+      "h": 36
+     },
+     {
+      "id": "f-list-e31",
+      "label": "列表项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 120,
+      "w": 360,
+      "h": 96,
+      "link": "f-detail"
+     },
+     {
+      "id": "f-list-e32",
+      "label": "列表项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 216,
+      "w": 360,
+      "h": 96,
+      "link": "f-detail"
+     },
+     {
+      "id": "f-list-e33",
+      "label": "列表项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 312,
+      "w": 360,
+      "h": 96
+     }
+    ]
+   },
+   {
+    "id": "f-detail",
+    "code": "s2-02",
+    "title": "详情页",
+    "layer": 2,
+    "x": 440,
+    "y": 840,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-detail-e34",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-detail-e35",
+      "label": "封面图",
+      "kind": "image",
+      "x": 0,
+      "y": 56,
+      "w": 360,
+      "h": 220
+     },
+     {
+      "id": "f-detail-e36",
+      "label": "标题文本",
+      "kind": "text",
+      "x": 16,
+      "y": 292,
+      "w": 328,
+      "h": 32
+     },
+     {
+      "id": "f-detail-e37",
+      "label": "简介文本",
+      "kind": "text",
+      "x": 16,
+      "y": 332,
+      "w": 328,
+      "h": 72
+     },
+     {
+      "id": "f-detail-e38",
+      "label": "播放按钮",
+      "kind": "button",
+      "x": 16,
+      "y": 540,
+      "w": 328,
+      "h": 48,
+      "link": "f-play"
+     },
+     {
+      "id": "f-detail-e39",
+      "label": "评论入口",
+      "kind": "button",
+      "x": 16,
+      "y": 604,
+      "w": 160,
+      "h": 40,
+      "link": "f-comments"
+     },
+     {
+      "id": "f-detail-e40",
+      "label": "分享按钮",
+      "kind": "button",
+      "x": 184,
+      "y": 604,
+      "w": 160,
+      "h": 40
+     }
+    ]
+   },
+   {
+    "id": "f-search",
+    "code": "s2-03",
+    "title": "搜索",
+    "layer": 2,
+    "x": 880,
+    "y": 840,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-search-e41",
+      "label": "搜索输入框",
+      "kind": "input",
+      "x": 16,
+      "y": 16,
+      "w": 328,
+      "h": 44
+     },
+     {
+      "id": "f-search-e42",
+      "label": "热门关键词",
+      "kind": "text",
+      "x": 16,
+      "y": 84,
+      "w": 328,
+      "h": 60
+     },
+     {
+      "id": "f-search-e43",
+      "label": "搜索结果项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 168,
+      "w": 360,
+      "h": 64,
+      "link": "f-detail"
+     },
+     {
+      "id": "f-search-e44",
+      "label": "搜索结果项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 232,
+      "w": 360,
+      "h": 64,
+      "link": "f-detail"
+     }
+    ]
+   },
+   {
+    "id": "f-settings",
+    "code": "s2-04",
+    "title": "设置",
+    "layer": 2,
+    "x": 1320,
+    "y": 840,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-settings-e45",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-settings-e46",
+      "label": "编辑资料入口",
+      "kind": "list-item",
+      "x": 0,
+      "y": 72,
+      "w": 360,
+      "h": 52,
+      "link": "f-edit-profile"
+     },
+     {
+      "id": "f-settings-e47",
+      "label": "消息通知开关",
+      "kind": "toggle",
+      "x": 0,
+      "y": 124,
+      "w": 360,
+      "h": 52
+     },
+     {
+      "id": "f-settings-e48",
+      "label": "清除缓存",
+      "kind": "list-item",
+      "x": 0,
+      "y": 176,
+      "w": 360,
+      "h": 52
+     },
+     {
+      "id": "f-settings-e49",
+      "label": "退出登录按钮",
+      "kind": "button",
+      "x": 24,
+      "y": 560,
+      "w": 312,
+      "h": 48,
+      "link": "f-login"
+     }
+    ]
+   },
+   {
+    "id": "f-play",
+    "code": "s3-01",
+    "title": "播放页",
+    "layer": 3,
+    "x": 440,
+    "y": 1680,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-play-e50",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-play-e51",
+      "label": "播放器",
+      "kind": "media",
+      "x": 0,
+      "y": 140,
+      "w": 360,
+      "h": 240
+     },
+     {
+      "id": "f-play-e52",
+      "label": "播放进度条",
+      "kind": "slider",
+      "x": 16,
+      "y": 396,
+      "w": 328,
+      "h": 20
+     },
+     {
+      "id": "f-play-e53",
+      "label": "标题文本",
+      "kind": "text",
+      "x": 16,
+      "y": 440,
+      "w": 328,
+      "h": 32
+     },
+     {
+      "id": "f-play-e54",
+      "label": "评论按钮",
+      "kind": "button",
+      "x": 16,
+      "y": 560,
+      "w": 328,
+      "h": 48,
+      "link": "f-comments"
+     }
+    ]
+   },
+   {
+    "id": "f-comments",
+    "code": "s3-02",
+    "title": "评论页",
+    "layer": 3,
+    "x": 880,
+    "y": 1680,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-comments-e55",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-comments-e56",
+      "label": "评论项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 72,
+      "w": 360,
+      "h": 88
+     },
+     {
+      "id": "f-comments-e57",
+      "label": "评论项",
+      "kind": "list-item",
+      "x": 0,
+      "y": 160,
+      "w": 360,
+      "h": 88
+     },
+     {
+      "id": "f-comments-e58",
+      "label": "评论输入框",
+      "kind": "input",
+      "x": 16,
+      "y": 640,
+      "w": 260,
+      "h": 44
+     },
+     {
+      "id": "f-comments-e59",
+      "label": "发送按钮",
+      "kind": "button",
+      "x": 284,
+      "y": 640,
+      "w": 60,
+      "h": 44
+     }
+    ]
+   },
+   {
+    "id": "f-edit-profile",
+    "code": "s3-03",
+    "title": "编辑资料",
+    "layer": 3,
+    "x": 1320,
+    "y": 1680,
+    "w": 360,
+    "h": 720,
+    "elements": [
+     {
+      "id": "f-edit-profile-e60",
+      "label": "标题栏",
+      "kind": "header",
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 56
+     },
+     {
+      "id": "f-edit-profile-e61",
+      "label": "头像编辑",
+      "kind": "image",
+      "x": 128,
+      "y": 84,
+      "w": 104,
+      "h": 104
+     },
+     {
+      "id": "f-edit-profile-e62",
+      "label": "昵称输入框",
+      "kind": "input",
+      "x": 24,
+      "y": 224,
+      "w": 312,
+      "h": 48
+     },
+     {
+      "id": "f-edit-profile-e63",
+      "label": "简介输入框",
+      "kind": "input",
+      "x": 24,
+      "y": 288,
+      "w": 312,
+      "h": 80
+     },
+     {
+      "id": "f-edit-profile-e64",
+      "label": "保存按钮",
+      "kind": "button",
+      "x": 24,
+      "y": 560,
+      "w": 312,
+      "h": 48,
+      "link": "f-profile"
+     }
+    ]
+   }
+  ]
+ }
+}

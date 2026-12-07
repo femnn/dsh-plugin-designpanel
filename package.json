@@ -1,0 +1,56 @@
+{
+  "author": "kangkang",
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "description": "设计面板 for DeepSeek Harness (dsh): an app UI design panel — phone-screen frames on a layered canvas with s<layer>-<seq> code badges and tap-link navigation, exposed as agent tools, a sidebar panel page in the Web UI, and JSON import/export for your own project data.",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ],
+      "platform": "web"
+    }
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./web": "./lib/web.js"
+  },
+  "files": [
+    "lib",
+    "seed",
+    "skills",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/femnn/dsh-plugin-designpanel#readme",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "designpanel",
+    "ui-design",
+    "wireframe"
+  ],
+  "license": "MIT",
+  "main": "lib/index.js",
+  "name": "dsh-plugin-designpanel",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1 <0.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/femnn/dsh-plugin-designpanel.git"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

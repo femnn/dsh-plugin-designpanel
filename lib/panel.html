@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计面板</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #ececea; color: #1c1c1a; display: flex; flex-direction: column; }
+  @media (prefers-color-scheme: dark) { body { background: #17181a; color: #ececea; } }
+  header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid rgba(128,128,128,.3); }
+  header h1 { font-size: 17px; margin: 0; }
+  header .meta { font-size: 12px; opacity: .6; }
+  header .spacer { flex: 1; }
+  header input[type="search"] { width: 240px; padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(128,128,128,.45); background: transparent; color: inherit; font-size: 13px; }
+  header button, .modal button { border: 1px solid rgba(128,128,128,.45); background: transparent; color: inherit; border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  header button:disabled { opacity: .4; cursor: default; }
+  header button.primary, .modal button.primary { background: #E60023; border-color: #E60023; color: #fff; font-weight: 600; }
+  #viewport { position: relative; flex: 1; overflow: hidden; cursor: grab; touch-action: none; }
+  #viewport.dragging { cursor: grabbing; }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .band { position: absolute; font-size: 44px; font-weight: 800; letter-spacing: 2px; opacity: .13; white-space: nowrap; pointer-events: none; }
+  .frame { position: absolute; background: #fff; color: #1c1c1a; border: 1px solid rgba(0,0,0,.18); border-radius: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.14); overflow: hidden; transition: opacity .15s ease; }
+  @media (prefers-color-scheme: dark) { .frame { background: #f4f4f2; } }
+  .frame.dim { opacity: .25; }
+  .frame.match { outline: 3px solid #E60023; outline-offset: 2px; }
+  .frame .fhead { position: absolute; left: 10px; top: 10px; right: 10px; display: flex; align-items: center; gap: 8px; z-index: 3; pointer-events: none; }
+  .badge { background: #E60023; color: #fff; font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.25); letter-spacing: .5px; }
+  .ftitle { font-size: 14px; font-weight: 600; color: #333; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+  .el { position: absolute; border: 1px solid rgba(0,0,0,.14); border-radius: 8px; background: rgba(0,0,0,.045); color: #444; font-size: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2px 4px; overflow: hidden; }
+  .el.linked { border-color: #E60023; border-width: 2px; color: #b3001b; background: rgba(230,0,35,.06); cursor: pointer; font-weight: 600; }
+  .el.linked:hover { background: rgba(230,0,35,.14); }
+  @keyframes flashring { 0% { box-shadow: 0 0 0 0 rgba(230,0,35,.85); } 100% { box-shadow: 0 0 0 26px rgba(230,0,35,0); } }
+  .frame.flash { animation: flashring .8s ease-out 2; outline: 3px solid #E60023; outline-offset: 3px; }
+  #hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(16px); background: rgba(20,20,20,.92); color: #fff; border-radius: 999px; padding: 9px 10px 9px 18px; font-size: 14px; display: flex; align-items: center; gap: 12px; opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 20; max-width: 92vw; }
+  #hint.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+  #hint button { border: none; background: rgba(255,255,255,.16); color: #fff; width: 24px; height: 24px; border-radius: 999px; cursor: pointer; font-size: 13px; line-height: 1; flex: none; }
+  .modal-wrap { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 30; }
+  .modal-wrap.open { display: flex; }
+  .modal { width: min(620px, 92vw); max-height: 88vh; overflow: auto; background: #fff; color: #1c1c1a; border-radius: 14px; padding: 20px 22px; }
+  @media (prefers-color-scheme: dark) { .modal { background: #242528; color: #ececea; } }
+  .modal h2 { margin: 0 0 6px; font-size: 16px; }
+  .modal p { font-size: 13px; opacity: .75; margin: 4px 0 10px; line-height: 1.6; }
+  .modal textarea { width: 100%; min-height: 150px; border-radius: 8px; border: 1px solid rgba(128,128,128,.45); background: transparent; color: inherit; font-size: 12px; padding: 8px; font-family: ui-monospace, Menlo, monospace; }
+  .modal .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .modal .result { margin-top: 12px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .modal .result.err { color: #d61f2c; }
+  .modal .result.warn { color: #b97a06; }
+  .empty-note { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); font-size: 14px; opacity: .55; pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>设计面板</h1>
+  <span class="meta" id="meta">加载中…</span>
+  <span class="spacer"></span>
+  <input id="q" type="search" placeholder="搜索编号 / 标题（如 s2-02）">
+  <button id="back" type="button" disabled>← 返回</button>
+  <button id="fit" type="button">适应画布</button>
+  <button id="open-import" type="button">导入数据</button>
+  <button id="export" type="button">导出数据</button>
+</header>
+<div id="viewport"><div id="world"></div><div class="empty-note" id="note" hidden>暂无画板。用「导入数据」导入一个项目 JSON。</div></div>
+<div id="hint" role="status"><span id="hint-text"></span><button id="hint-close" type="button" aria-label="关闭">×</button></div>
+
+<div class="modal-wrap" id="import-wrap">
+  <div class="modal">
+    <h2>导入设计数据</h2>
+    <p>选择一个项目 JSON 文件，或把 JSON 直接粘贴到下方。格式：<code>{ "name": "项目名", "frames": [ … ] }</code>。导入会整项目替换当前数据；指向不存在画板的 link 会被忽略并在结果里列出。</p>
+    <input id="import-file" type="file" accept=".json,application/json">
+    <p style="margin-top:12px">或粘贴 JSON：</p>
+    <textarea id="import-text" placeholder='{"name":"我的项目","frames":[]}'></textarea>
+    <div class="row">
+      <button id="do-import" type="button" class="primary">导入</button>
+      <button id="cancel-import" type="button">取消</button>
+    </div>
+    <div class="result" id="import-result"></div>
+  </div>
+</div>
+
+<script>
+const API = location.pathname.replace(/\/?$/, '');
+const viewport = document.getElementById('viewport');
+const world = document.getElementById('world');
+let project = null;
+let view = { scale: 0.4, tx: 40, ty: 40 };
+let backStack = [];       // frame ids: the source frame of each jump
+let currentId = null;     // frame the view is centered on (or last jumped from)
+let keyword = '';
+let hintTimer = null;
+
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function byId(id) { return project ? project.frames.find(f => f.id === id) : null; }
+
+async function load() {
+  const r = await fetch(API + '/api/state');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const state = await r.json();
+  project = state.project;
+  backStack = [];
+  currentId = project.frames.length ? project.frames[0].id : null;
+  document.getElementById('meta').textContent =
+    `项目「${project.name}」· ${state.overview.total_frames} 张画板 · ${state.overview.total_links} 条跳转`;
+  document.getElementById('note').hidden = project.frames.length > 0;
+  render();
+  fit();
+}
+
+function applyView() {
+  world.style.transform = `translate(${view.tx}px, ${view.ty}px) scale(${view.scale})`;
+}
+
+function render() {
+  world.innerHTML = '';
+  if (!project) return;
+  const layers = new Map();
+  for (const f of project.frames) {
+    if (!layers.has(f.layer)) layers.set(f.layer, []);
+    layers.get(f.layer).push(f);
+  }
+  for (const [layer, fs] of [...layers.entries()].sort((a, b) => a[0] - b[0])) {
+    const minY = Math.min(...fs.map(f => f.y));
+    const minX = Math.min(...fs.map(f => f.x));
+    const band = document.createElement('div');
+    band.className = 'band';
+    band.style.left = minX + 'px';
+    band.style.top = (minY - 64) + 'px';
+    band.textContent = `第 ${layer} 层`;
+    world.appendChild(band);
+  }
+  const kw = keyword.trim().toLowerCase();
+  for (const f of project.frames) {
+    const el = document.createElement('section');
+    el.className = 'frame';
+    el.dataset.id = f.id;
+    el.style.left = f.x + 'px'; el.style.top = f.y + 'px';
+    el.style.width = f.w + 'px'; el.style.height = f.h + 'px';
+    if (kw) {
+      const hit = f.code.toLowerCase().includes(kw) || f.title.toLowerCase().includes(kw);
+      el.classList.add(hit ? 'match' : 'dim');
+    }
+    el.innerHTML = `<div class="fhead"><span class="badge">${esc(f.code)}</span><span class="ftitle">${esc(f.title)}</span></div>` +
+      f.elements.map(e =>
+        `<div class="el${e.link ? ' linked' : ''}" data-link="${e.link ? esc(e.link) : ''}" data-label="${esc(e.label)}" data-frame="${esc(f.id)}" style="left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px">${esc(e.label)}</div>`
+      ).join('');
+    world.appendChild(el);
+  }
+  applyView();
+  syncBack();
+}
+
+function bounds() {
+  if (!project || !project.frames.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const f of project.frames) {
+    x0 = Math.min(x0, f.x); y0 = Math.min(y0, f.y - 70);
+    x1 = Math.max(x1, f.x + f.w); y1 = Math.max(y1, f.y + f.h);
+  }
+  return { x0, y0, x1, y1 };
+}
+
+function fit() {
+  const b = bounds();
+  if (!b) return;
+  const vw = viewport.clientWidth, vh = viewport.clientHeight;
+  const scale = Math.min((vw - 48) / (b.x1 - b.x0), (vh - 48) / (b.y1 - b.y0), 1);
+  view.scale = Math.max(scale, 0.02);
+  view.tx = (vw - (b.x1 - b.x0) * view.scale) / 2 - b.x0 * view.scale;
+  view.ty = (vh - (b.y1 - b.y0) * view.scale) / 2 - b.y0 * view.scale;
+  applyView();
+}
+
+function centerOn(frame) {
+  const vw = viewport.clientWidth, vh = viewport.clientHeight;
+  if (view.scale < 0.22) view.scale = 0.45; // jumping implies reading size
+  view.tx = vw / 2 - (frame.x + frame.w / 2) * view.scale;
+  view.ty = vh / 2 - (frame.y + frame.h / 2) * view.scale;
+  applyView();
+  currentId = frame.id;
+}
+
+function flash(frame) {
+  const node = world.querySelector(`.frame[data-id="${CSS.escape(frame.id)}"]`);
+  if (!node) return;
+  node.classList.remove('flash');
+  void node.offsetWidth; // restart the animation
+  node.classList.add('flash');
+  setTimeout(() => node.classList.remove('flash'), 1700);
+}
+
+function showHint(textContent) {
+  const hint = document.getElementById('hint');
+  document.getElementById('hint-text').textContent = textContent;
+  hint.classList.add('show');
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(hideHint, 3000);
+}
+function hideHint() {
+  clearTimeout(hintTimer);
+  document.getElementById('hint').classList.remove('show');
+}
+document.getElementById('hint-close').onclick = hideHint;
+
+function syncBack() {
+  document.getElementById('back').disabled = backStack.length === 0;
+}
+
+function jump(sourceFrame, element, targetFrame) {
+  if (sourceFrame) backStack.push(sourceFrame.id);
+  centerOn(targetFrame);
+  flash(targetFrame);
+  showHint(`${element.label} → ${targetFrame.code} · ${targetFrame.title}`);
+  syncBack();
+}
+
+document.getElementById('back').onclick = () => {
+  const id = backStack.pop();
+  if (!id) return;
+  const frame = byId(id);
+  if (frame) { centerOn(frame); flash(frame); showHint(`← 返回 ${frame.code} · ${frame.title}`); }
+  syncBack();
+};
+document.getElementById('fit').onclick = fit;
+
+// Pan (drag) + click discrimination: a press that moves is a pan, not a tap.
+let drag = null;
+viewport.addEventListener('pointerdown', (e) => {
+  drag = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false };
+  viewport.classList.add('dragging');
+  viewport.setPointerCapture(e.pointerId);
+});
+viewport.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
+  if (drag.moved) { view.tx = drag.tx + dx; view.ty = drag.ty + dy; applyView(); }
+});
+viewport.addEventListener('pointerup', (e) => {
+  const wasDrag = drag && drag.moved;
+  drag = null;
+  viewport.classList.remove('dragging');
+  if (wasDrag) return;
+  const elNode = e.target.closest ? e.target.closest('.el.linked') : null;
+  if (!elNode) return;
+  const source = byId(elNode.dataset.frame);
+  const target = byId(elNode.dataset.link);
+  if (target) jump(source, { label: elNode.dataset.label }, target);
+});
+
+// Zoom around the cursor.
+viewport.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const rect = viewport.getBoundingClientRect();
+  const cx = e.clientX - rect.left, cy = e.clientY - rect.top;
+  const factor = Math.exp(-e.deltaY * 0.0012);
+  const next = Math.min(3, Math.max(0.03, view.scale * factor));
+  const wx = (cx - view.tx) / view.scale, wy = (cy - view.ty) / view.scale;
+  view.scale = next;
+  view.tx = cx - wx * next;
+  view.ty = cy - wy * next;
+  applyView();
+}, { passive: false });
+
+const q = document.getElementById('q');
+q.addEventListener('input', () => { keyword = q.value; render(); });
+q.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !project) return;
+  const kw = q.value.trim().toLowerCase();
+  if (!kw) return;
+  const first = project.frames.find(f => f.code.toLowerCase().includes(kw) || f.title.toLowerCase().includes(kw));
+  if (!first) return;
+  const source = currentId ? byId(currentId) : null;
+  if (source && source.id !== first.id) backStack.push(source.id);
+  centerOn(first); flash(first);
+  showHint(`搜索定位 → ${first.code} · ${first.title}`);
+  syncBack();
+});
+
+// ---- import / export ----
+const wrap = document.getElementById('import-wrap');
+const resultBox = document.getElementById('import-result');
+document.getElementById('open-import').onclick = () => {
+  resultBox.textContent = '';
+  resultBox.className = 'result';
+  wrap.classList.add('open');
+};
+document.getElementById('cancel-import').onclick = () => wrap.classList.remove('open');
+wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.classList.remove('open'); });
+
+document.getElementById('do-import').onclick = async () => {
+  resultBox.className = 'result';
+  let textContent = document.getElementById('import-text').value.trim();
+  const file = document.getElementById('import-file').files[0];
+  if (file) textContent = await file.text();
+  if (!textContent) {
+    resultBox.className = 'result err';
+    resultBox.textContent = '请先选择一个 JSON 文件，或把 JSON 粘贴到文本框里。';
+    return;
+  }
+  try {
+    const r = await fetch(API + '/api/import', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: textContent,
+    });
+    const v = await r.json().catch(() => null);
+    if (!r.ok || !v || !v.ok) {
+      resultBox.className = 'result err';
+      resultBox.textContent = '导入失败：' + ((v && v.error) ? v.error : 'HTTP ' + r.status);
+      return;
+    }
+    let msg = `导入成功：${v.frames} 张画板。`;
+    if (v.warnings && v.warnings.length) {
+      resultBox.className = 'result warn';
+      msg += '\n注意（以下链接已忽略）：\n' + v.warnings.map(w => '· ' + w).join('\n');
+    }
+    resultBox.textContent = msg;
+    await load();
+  } catch (err) {
+    resultBox.className = 'result err';
+    resultBox.textContent = '导入失败：' + err.message;
+  }
+};
+
+document.getElementById('export').onclick = async () => {
+  const r = await fetch(API + '/api/export');
+  if (!r.ok) return;
+  const data = await r.json();
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (data.name || 'designpanel') + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+
+window.addEventListener('resize', applyView);
+load().catch(e => { document.getElementById('meta').textContent = '加载失败：' + e.message; });
+</script>
+</body>
+</html>
